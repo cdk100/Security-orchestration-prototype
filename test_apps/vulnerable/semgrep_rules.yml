@@ -1,0 +1,7 @@
+rules:
+  - id: demo-sql-query-built-with-f-string
+    languages:
+      - python
+    severity: ERROR
+    message: SQL query is built with an f-string, allowing user input to change the query structure.
+    pattern-regex: "f\"SELECT [^\\n]*\\{[^\\n]*\""

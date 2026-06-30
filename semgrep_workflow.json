@@ -1,0 +1,44 @@
+{
+  "id": "semgrep-self-scan",
+  "name": "Semgrep Self Scan",
+  "version": "0.2.0",
+  "project": {
+    "source": "local",
+    "path": "${SECPLATFORM_PROJECT_PATH:.}"
+  },
+  "requirements": [
+    {
+      "id": "REQ-SAST-001",
+      "title": "Source code must be checked for insecure patterns",
+      "description": "The project should be checked for source-code patterns that may indicate security or correctness issues.",
+      "source": "Prototype security requirement"
+    }
+  ],
+  "steps": [
+    {
+      "id": "scan-source-with-semgrep",
+      "name": "Scan source with Semgrep",
+      "capability": "static-analysis",
+      "adapter": "semgrep",
+      "requirement_ids": [
+        "REQ-SAST-001"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 300,
+        "semgrep_executable": "${SECPLATFORM_SEMGREP_BIN:semgrep}",
+        "config": "p/python"
+      },
+      "mitigation": {
+        "title": "Review Semgrep findings",
+        "guidance": "Inspect each Semgrep result, confirm whether it applies, and adjust the code or rule configuration as needed.",
+        "references": [
+          "https://semgrep.dev/docs/"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "barebones-security-workflow",
+  "name": "Barebones Security Workflow",
+  "version": "0.1.0",
+  "project": {
+    "source": "local",
+    "path": "."
+  },
+  "requirements": [],
+  "steps": [
+    {
+      "id": "record-project-target",
+      "name": "Record project target",
+      "capability": "placeholder",
+      "adapter": "noop",
+      "parameters": {
+        "message": "This placeholder step records execution metadata without invoking a security tool."
+      }
+    }
+  ]
+}

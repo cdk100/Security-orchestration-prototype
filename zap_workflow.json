@@ -1,0 +1,45 @@
+{
+  "id": "zap-web-scan",
+  "name": "OWASP ZAP Web Scan",
+  "version": "0.2.0",
+  "project": {
+    "source": "local",
+    "path": "${SECPLATFORM_PROJECT_PATH:.}"
+  },
+  "requirements": [
+    {
+      "id": "REQ-DAST-001",
+      "title": "Running web applications must be checked for common web security issues",
+      "description": "A deployed test target should be scanned for web application security findings.",
+      "source": "Prototype security requirement"
+    }
+  ],
+  "steps": [
+    {
+      "id": "scan-web-target-with-zap",
+      "name": "Scan web target with OWASP ZAP",
+      "capability": "dynamic-application-security-test",
+      "adapter": "owasp-zap",
+      "requirement_ids": [
+        "REQ-DAST-001"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 600,
+        "target_url": "${SECPLATFORM_ZAP_TARGET_URL:http://127.0.0.1:8080}",
+        "zap_proxy_port": 8090,
+        "zap_executable": "${SECPLATFORM_ZAP_BIN:zaproxy}"
+      },
+      "mitigation": {
+        "title": "Review ZAP web application alerts",
+        "guidance": "Confirm each ZAP alert against the test application and apply the recommended web application mitigation.",
+        "references": [
+          "https://www.zaproxy.org/docs/"
+        ]
+      }
+    }
+  ]
+}

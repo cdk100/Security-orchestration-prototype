@@ -1,0 +1,40 @@
+{
+  "requirements": [
+    {
+      "id": "NIST-CSF2-GV.SC-05",
+      "title": "Supply chain cybersecurity requirements are integrated into agreements",
+      "description": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into agreements with suppliers and other relevant third parties.",
+      "source": "NIST CSF 2.0 GV.SC-05"
+    },
+    {
+      "id": "NIST-CSF2-GV.SC-07",
+      "title": "Supplier and third-party risks are assessed and monitored",
+      "description": "Risks posed by suppliers, products, services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored.",
+      "source": "NIST CSF 2.0 GV.SC-07"
+    },
+    {
+      "id": "NIST-CSF2-ID.RA-01",
+      "title": "Vulnerabilities in assets are identified, validated, and recorded",
+      "description": "Application and dependency vulnerabilities should be detected, recorded as evidence, and linked to remediation guidance.",
+      "source": "NIST CSF 2.0 ID.RA-01"
+    },
+    {
+      "id": "NIST-CSF2-PR.DS-01",
+      "title": "Data-at-rest is protected",
+      "description": "Secrets and credentials should not be exposed in source code or repository files.",
+      "source": "NIST CSF 2.0 PR.DS-01"
+    },
+    {
+      "id": "NIST-CSF2-PR.PS-06",
+      "title": "Secure software development practices are integrated and monitored",
+      "description": "Security testing should be integrated into the software development lifecycle and produce evidence of execution.",
+      "source": "NIST CSF 2.0 PR.PS-06"
+    },
+    {
+      "id": "NIST-CSF2-DE.CM-09",
+      "title": "Runtime environments and data are monitored for adverse events",
+      "description": "Running application environments should be tested for potentially adverse web application security issues.",
+      "source": "NIST CSF 2.0 DE.CM-09"
+    }
+  ]
+}

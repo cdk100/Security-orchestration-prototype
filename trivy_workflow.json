@@ -1,0 +1,45 @@
+{
+  "id": "trivy-self-scan",
+  "name": "Trivy Self Scan",
+  "version": "0.2.0",
+  "project": {
+    "source": "local",
+    "path": "${SECPLATFORM_PROJECT_PATH:.}"
+  },
+  "requirements": [
+    {
+      "id": "REQ-DEPS-001",
+      "title": "Known vulnerabilities and repository security issues must be detected",
+      "description": "The project should be checked for dependency vulnerabilities, misconfigurations, and exposed secrets.",
+      "source": "Prototype security requirement"
+    }
+  ],
+  "steps": [
+    {
+      "id": "scan-filesystem-with-trivy",
+      "name": "Scan project filesystem with Trivy",
+      "capability": "filesystem-security-scan",
+      "adapter": "trivy",
+      "requirement_ids": [
+        "REQ-DEPS-001"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 300,
+        "trivy_executable": "${SECPLATFORM_TRIVY_BIN:trivy}",
+        "scanners": "vuln,secret,misconfig",
+        "trivy_timeout": "5m"
+      },
+      "mitigation": {
+        "title": "Review and remediate Trivy findings",
+        "guidance": "Update vulnerable dependencies, remove exposed secrets, and correct misconfigurations reported by Trivy.",
+        "references": [
+          "https://trivy.dev/"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "gitleaks-self-scan",
+  "name": "Gitleaks Self Scan",
+  "version": "0.2.0",
+  "project": {
+    "source": "local",
+    "path": "${SECPLATFORM_PROJECT_PATH:.}"
+  },
+  "requirements": [
+    {
+      "id": "REQ-SECRETS-001",
+      "title": "Committed secrets must be detected",
+      "description": "The project should be checked for hard-coded secrets before release.",
+      "source": "Prototype security requirement"
+    }
+  ],
+  "steps": [
+    {
+      "id": "detect-committed-secrets",
+      "name": "Detect committed secrets with Gitleaks",
+      "capability": "secret-detection",
+      "adapter": "gitleaks",
+      "requirement_ids": [
+        "REQ-SECRETS-001"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 120,
+        "gitleaks_executable": "${SECPLATFORM_GITLEAKS_BIN:gitleaks}",
+        "redact": true
+      },
+      "mitigation": {
+        "title": "Rotate and remove exposed secrets",
+        "guidance": "Revoke any exposed credential, rotate it, and remove it from source history before sharing or deploying the project.",
+        "references": [
+          "https://github.com/gitleaks/gitleaks"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "nist-csf-2-0-fixed-test-app",
+  "name": "NIST CSF 2.0 Fixed Test App Workflow",
+  "version": "0.3.1",
+  "project": {
+    "source": "local",
+    "path": "${SECPLATFORM_FIXED_APP_PATH:test_apps/fixed}"
+  },
+  "requirements_file": "requirements/nist_csf_2_0_application_security.json",
+  "steps": [
+    {
+      "id": "detect-committed-secrets",
+      "name": "Detect committed secrets with Gitleaks",
+      "capability": "secret-detection",
+      "adapter": "gitleaks",
+      "requirement_ids": [
+        "NIST-CSF2-PR.DS-01",
+        "NIST-CSF2-PR.PS-06"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 120,
+        "gitleaks_executable": "${SECPLATFORM_GITLEAKS_BIN:gitleaks}",
+        "redact": true
+      },
+      "mitigation": {
+        "title": "Rotate and remove exposed secrets",
+        "guidance": "Revoke exposed credentials, rotate them, remove them from source history, and add preventive secret-scanning controls.",
+        "references": [
+          "https://github.com/gitleaks/gitleaks"
+        ]
+      }
+    },
+    {
+      "id": "scan-source-patterns",
+      "name": "Scan source code with Semgrep",
+      "capability": "static-analysis",
+      "adapter": "semgrep",
+      "requirement_ids": [
+        "NIST-CSF2-ID.RA-01",
+        "NIST-CSF2-PR.PS-06"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 300,
+        "semgrep_executable": "${SECPLATFORM_SEMGREP_BIN:semgrep}",
+        "config": "semgrep_rules.yml",
+        "config_from_project": true
+      },
+      "mitigation": {
+        "title": "Review insecure source-code patterns",
+        "guidance": "Confirm each source-code finding, fix unsafe patterns, and tune rules where findings are not relevant to the application context.",
+        "references": [
+          "https://semgrep.dev/docs/"
+        ]
+      }
+    },
+    {
+      "id": "scan-filesystem-and-dependencies",
+      "name": "Scan filesystem and dependencies with Trivy",
+      "capability": "filesystem-security-scan",
+      "adapter": "trivy",
+      "requirement_ids": [
+        "NIST-CSF2-GV.SC-05",
+        "NIST-CSF2-GV.SC-07",
+        "NIST-CSF2-ID.RA-01",
+        "NIST-CSF2-PR.PS-06"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 300,
+        "trivy_executable": "${SECPLATFORM_TRIVY_BIN:trivy}",
+        "scanners": "vuln,secret,misconfig",
+        "trivy_timeout": "5m"
+      },
+      "mitigation": {
+        "title": "Remediate vulnerabilities, secrets, and misconfigurations",
+        "guidance": "Update vulnerable dependencies, remove exposed secrets, and correct misconfigurations according to severity and exploitability.",
+        "references": [
+          "https://trivy.dev/"
+        ]
+      }
+    },
+    {
+      "id": "scan-running-web-application",
+      "name": "Scan running web application with OWASP ZAP",
+      "capability": "dynamic-application-security-test",
+      "adapter": "owasp-zap",
+      "requirement_ids": [
+        "NIST-CSF2-ID.RA-01",
+        "NIST-CSF2-PR.PS-06",
+        "NIST-CSF2-DE.CM-09"
+      ],
+      "parameters": {
+        "host": "${SECPLATFORM_KALI_HOST}",
+        "username": "${SECPLATFORM_KALI_USER}",
+        "password_env_var": "${SECPLATFORM_KALI_PASSWORD_ENV:SECPLATFORM_KALI_PASSWORD}",
+        "port": "${SECPLATFORM_KALI_PORT:22}",
+        "timeout_seconds": 600,
+        "target_url": "${SECPLATFORM_ZAP_TARGET_URL:http://127.0.0.1:8080}",
+        "zap_proxy_port": 8090,
+        "zap_executable": "${SECPLATFORM_ZAP_BIN:zaproxy}"
+      },
+      "mitigation": {
+        "title": "Review and remediate web application alerts",
+        "guidance": "Confirm each ZAP alert against the test application, prioritize exploitable issues, and apply web application mitigations before release.",
+        "references": [
+          "https://www.zaproxy.org/docs/"
+        ]
+      }
+    }
+  ]
+}
